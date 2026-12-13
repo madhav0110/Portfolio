@@ -1,16 +1,29 @@
 
 var audio = document.getElementById("audioPlayer");
-var loader = document.getElementById("preloader");
-window.addEventListener("load", function () {
-  loader.style.display = "none";
-  document.querySelector('.hey').classList.add('popup');
-})
+document.querySelector('.hey').classList.add('popup');
 
-// preloader script ends here.........
+// Keep all content visible by default, including when scripts are blocked.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.animate([
+          { opacity: 0, transform: 'translateY(24px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], { duration: 400, easing: 'ease-out' });
+        observer.unobserve(entry.target);
+      }
+    }
+  });
+  document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
+}
 
 // switch for setting
 function settingtoggle(){
-  document.getElementById("setting-container").classList.toggle('settingactivate');
+  const expanded = document.getElementById("switchforsetting").checked;
+  document.getElementById("setting-container").classList.toggle('settingactivate', expanded);
+  document.getElementById("visualmodetogglebuttoncontainer").inert = !expanded;
+  document.getElementById("soundtogglebuttoncontainer").inert = !expanded;
   document.getElementById("visualmodetogglebuttoncontainer").classList.toggle('visualmodeshow');
   document.getElementById("soundtogglebuttoncontainer").classList.toggle('soundmodeshow');
 }
@@ -172,6 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const observer = new IntersectionObserver((entries, obs) => {
     if (entries[0].isIntersecting) {
       const iframe = document.createElement('iframe');
+      iframe.title = "Interactive 3D globe";
       iframe.src = "https://globe-visilean.vercel.app/";
       iframe.width = "100%";
       iframe.height = "140%";
