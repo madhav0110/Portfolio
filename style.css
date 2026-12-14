@@ -435,7 +435,7 @@ header{
 }
 .landing-page-container{
     width:100%;
-    height:calc(100vh - 115px);
+    min-height:calc(100vh - 115px);
     display:flex;
     flex-direction:row;
     align-items:center;
@@ -445,7 +445,6 @@ header{
     display:flex;
     flex-direction:column;
     width:60%;
-    height:100%;
     align-items:flex-start;
     justify-content:center
 }
@@ -1508,10 +1507,8 @@ footer{
         transition-duration:1s
     }
     .landing-page-container{
-        height:85vh
-    }
-    .text-content{
-        justify-content:flex-start
+        min-height:85vh;
+        align-items:flex-start
     }
     .project-box{
         height:550px
@@ -1593,5 +1590,17 @@ footer{
     }
     .logos{
         gap:20px
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior:auto
+    }
+    .blob,.popup,#name,.jello:hover{
+        animation:none
+    }
+    .cursor-inner,.cursor-outer{
+        display:none
     }
 }
