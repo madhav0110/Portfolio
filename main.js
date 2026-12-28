@@ -1,206 +1,66 @@
+const root = document.documentElement;
+const themeToggle = document.querySelector('#theme-toggle');
+const themeColor = document.querySelector('meta[name="theme-color"]');
 
-var audio = document.getElementById("audioPlayer");
-document.querySelector('.hey').classList.add('popup');
-
-// Keep all content visible by default, including when scripts are blocked.
-if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.animate([
-          { opacity: 0, transform: 'translateY(24px)' },
-          { opacity: 1, transform: 'translateY(0)' }
-        ], { duration: 400, easing: 'ease-out' });
-        observer.unobserve(entry.target);
-      }
-    }
-  });
-  document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
-}
-
-// switch for setting
-function settingtoggle(){
-  const expanded = document.getElementById("switchforsetting").checked;
-  document.getElementById("setting-container").classList.toggle('settingactivate', expanded);
-  document.getElementById("visualmodetogglebuttoncontainer").inert = !expanded;
-  document.getElementById("soundtogglebuttoncontainer").inert = !expanded;
-  document.getElementById("visualmodetogglebuttoncontainer").classList.toggle('visualmodeshow');
-  document.getElementById("soundtogglebuttoncontainer").classList.toggle('soundmodeshow');
-}
-function playpause() {
-  if (document.getElementById('switchforsound').checked == false) {
-    audio.pause();
-   }
-
- else{
-     audio.play();
- }
-  }
-
-  function visualmode(){
-    document.body.classList.toggle('light-mode');
-    var elements = document.querySelectorAll('.needtobeinvert');
-    elements.forEach(function(element) {
-        element.classList.toggle('invertapplied');
-    });
-
-
-  }
-let emptyArea = document.getElementById("emptyarea");
- let mobileTogglemenu = document.getElementById("mobiletogglemenu");
-// toggle menu by clicking on hamburger
-function hamburgerMenu() {
-    document.body.classList.toggle("stopscrolling");
- document.getElementById("mobiletogglemenu").classList.toggle("show-toggle-menu");
-document.getElementById("burger-bar1").classList.toggle("hamburger-animation1");
-document.getElementById("burger-bar2").classList.toggle("hamburger-animation2");
-document.getElementById("burger-bar3").classList.toggle("hamburger-animation3");
-}
-// close mobile toggle menu by clicking on LI
-function hidemenubyli(){
-document.body.classList.toggle("stopscrolling");
-document.getElementById("mobiletogglemenu").classList.remove("show-toggle-menu");
-document.getElementById("burger-bar1").classList.remove("hamburger-animation1");
-document.getElementById("burger-bar2").classList.remove("hamburger-animation2");
-document.getElementById("burger-bar3").classList.remove("hamburger-animation3");
-}
-
-const sections = document.querySelectorAll('section');
-const navLi = document.querySelectorAll('.navbar .navbar-tabs .navbar-tabs-ul li');
-const mobilenavLi = document.querySelectorAll('.mobiletogglemenu .mobile-navbar-tabs-ul li');
-
-window.addEventListener('scroll', ()=>{
-  let current = "";
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop;
-    const sectionHeight = section.clientHeight;
-    if(pageYOffset >= (sectionTop - 200)){
-      current = section.getAttribute('id');
-    }
-  })
-
-  mobilenavLi.forEach( li => {
-    li.classList.remove('activeThismobiletab');
-    if(li.classList.contains(current)){
-      li.classList.add('activeThismobiletab')
-    }
-  })
-navLi.forEach( li => {
-  li.classList.remove('activeThistab');
-  if(li.classList.contains(current)){
-    li.classList.add('activeThistab')
-  }
-})
-})
-console.log('%c Designed and Developed by Madhav Wadhwana ', 'background-image: linear-gradient(90deg,#8000ff,#6bc5f8); color: white;font-weight:900;font-size:1rem; padding:20px;');
-
-
-
-let mybutton = document.getElementById("backtotopbutton");
-window.onscroll = function(){
-  scrollFunction()
-};
-
-function scrollFunction(){
-  if(document.body.scrollTop > 400 || document.documentElement.scrollTop > 400)
-  {
-    mybutton.style.display = "block";
-  }
-   else{
-      mybutton.style.display = "none";
-     
-      }
-}
-
-function scrolltoTopfunction(){
-  document.body.scrollTop = 0;
-  document.documentElement.scrollTop = 0;
-}
-// document.addEventListener("contextmenu", function (e){
-//   e.preventDefault();
-// }, false);
-// https://github.com/madhav0110
-document.addEventListener("contextmenu", function(e){
-  if (e.target.nodeName === "IMG") {
-      e.preventDefault();
-  }
-}, false);
-
-
-
-
-let Pupils = document.getElementsByClassName('footer-pupil');
-let pupilsArr = Array.from(Pupils);
-
-let pupilStartPoint = -10;
-let pupilRangeX = 20;
-let pupilRangeY = 15;
-
-// mouse X 
-let mouseXStartPoint = 0;
-let mouseXEndPoint = window.innerWidth;
-let currentXPosition = 0;
-let fracXValue = 0;
-
-
-// mouse Y position 
-let mouseYEndPoint = window.innerHeight;
-let currentYPosition = 0;
-let fracYValue = 0;
-
-let mouseXRange = mouseXEndPoint - mouseXStartPoint;
-
-const mouseMove = (event) => {
-    currentXPosition = event.clientX - mouseXStartPoint;
-    fracXValue = currentXPosition / mouseXRange;
-
-    currentYPosition = event.clientY;
-    fracYValue = currentYPosition / mouseYEndPoint;
- 
-    // footer
-    let pupilXCurrrentPosition = pupilStartPoint + (fracXValue * pupilRangeX);
-    let pupilYCurrrentPosition = pupilStartPoint + (fracYValue * pupilRangeY);
-
-    // footer
-    pupilsArr.forEach((curPupil) => {
-      curPupil.style.transform= `translate(${pupilXCurrrentPosition}px, ${pupilYCurrrentPosition}px)`;
-  })
-
-}
-
-const windowResize = (event) => {
-    mouseXEndPoint = window.innerWidth;
-    mouseYEndPoint = window.innerHeight;
-    mouseXRange = mouseXEndPoint - mouseXStartPoint;
-}
-
-
-window.addEventListener('mousemove', mouseMove);
-window.addEventListener('resize', windowResize);
-
-document.addEventListener("DOMContentLoaded", () => {
-  const placeholder = document.getElementById("globe-placeholder");
-  if (!placeholder) return;
-
-  const observer = new IntersectionObserver((entries, obs) => {
-    if (entries[0].isIntersecting) {
-      const iframe = document.createElement('iframe');
-      iframe.title = "Interactive 3D globe";
-      iframe.src = "https://globe-visilean.vercel.app/";
-      iframe.width = "100%";
-      iframe.height = "140%";
-      iframe.style.border = "none";
-      iframe.style.borderRadius = "12px";
-      iframe.loading = "lazy";
-      iframe.allowFullscreen = true;
-
-      placeholder.appendChild(iframe);
-      obs.disconnect(); // Only load once
-    }
-  }, {
-    root: null,
-    threshold: 0.1
-  });
-
-  observer.observe(placeholder);
+themeToggle.addEventListener('click', () => {
+  const dark = themeToggle.getAttribute('aria-pressed') !== 'true';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  themeColor.content = getComputedStyle(root).getPropertyValue('--paper').trim();
 });
+
+const audio = document.querySelector('#audioPlayer');
+const soundToggle = document.querySelector('#sound-toggle');
+
+function syncSoundToggle() {
+  soundToggle.setAttribute('aria-pressed', String(!audio.paused));
+}
+
+soundToggle.addEventListener('click', async () => {
+  if (audio.paused) {
+    try {
+      await audio.play();
+    } catch {
+      syncSoundToggle();
+    }
+  } else {
+    audio.pause();
+  }
+});
+
+audio.addEventListener('play', syncSoundToggle);
+audio.addEventListener('pause', syncSoundToggle);
+audio.addEventListener('error', syncSoundToggle);
+document.querySelector('.site-controls').hidden = false;
+
+const links = [...document.querySelectorAll('.site-nav a')];
+const sections = links.map(link => document.querySelector(link.hash));
+const header = document.querySelector('.site-header');
+
+let currentLink = links[0];
+let scrollFrame;
+
+function updateNavigation() {
+  scrollFrame = undefined;
+  const boundary = header.getBoundingClientRect().bottom + 24;
+  let nextLink = links[0];
+
+  for (const [index, section] of sections.entries()) {
+    if (section.getBoundingClientRect().top > boundary) break;
+    nextLink = links[index];
+  }
+
+  if (currentLink !== nextLink) {
+    currentLink.removeAttribute('aria-current');
+    nextLink.setAttribute('aria-current', 'location');
+    currentLink = nextLink;
+  }
+}
+
+function scheduleNavigationUpdate() {
+  if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateNavigation);
+}
+
+window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
+window.addEventListener('resize', scheduleNavigationUpdate);
+scheduleNavigationUpdate();
