@@ -15,15 +15,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#f8f5f0" />
-  
+    <meta name="theme-color" content="#101015" />
 
     <title>Madhav Wadhwana | Portfolio</title>
     <meta name="description" content="Explore Madhav Wadhwana’s AI, machine learning, natural language processing and web development projects, skills and résumé." />
     <link rel="icon" type="image/x-icon" href="src/png/main-favicon.png" />
     <!-- stylesheet -->
     <link rel="stylesheet" href="style.css" />
-    <link rel="preload" href="src/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="src/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="src/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
     <script src="main.js" defer></script>
 </head>
 <body>
@@ -40,21 +40,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#home" aria-label="Madhav Wadhwana home">
-        <img src="src/webp/nav-avatar.webp" width="192" height="192" alt="" />
-        <span aria-hidden="true">Hey!</span>
+        <svg viewBox="0 0 74 36" width="74" height="36" aria-hidden="true" fill="none">
+          <path d="M3 30 10 6l9 17L29 6l7 24L46 13l9 17 8-24" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round" />
+          <circle cx="69" cy="28" r="3.6" fill="var(--accent)" />
+        </svg>
+        <span class="greeting" aria-hidden="true">
+          <img src="src/webp/nav-avatar.webp" width="192" height="192" alt="" /> Hey!
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#home" aria-current="location">&lt;/Home&gt;</a>
-        <a href="#about">&lt;/AboutMe&gt;</a>
-        <a href="#skills">&lt;/Skills&gt;</a>
-        <a href="#projects">&lt;/Projects&gt;</a>
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
       </nav>
       <div class="site-controls" hidden>
-        <button class="icon-button" type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        <button class="icon-button" type="button" id="sound-toggle" aria-label="Play music" title="Play music" aria-pressed="false">
+          <svg viewBox="0 0 28 24" width="28" height="24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M2 10v4" /><path d="M8 6v12" /><path d="M14 3v18" /><path d="M20 7v10" /><path d="M26 10v4" />
+          </svg>
         </button>
-        <button class="icon-button" type="button" id="sound-toggle" aria-label="Play music" aria-pressed="false">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="sound-off" d="m16 10 5 5m0-5-5 5"/><path class="sound-on" d="M15 9a4.2 4.2 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/></svg>
+        <button class="icon-button" type="button" id="theme-toggle" aria-label="Light mode" title="Light mode" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5" />
+            </g>
+            <path class="moon" d="M21 13a9 9 0 0 1-10-10A9 9 0 1 0 21 13Z" />
+          </svg>
         </button>
       </div>
     </div>
@@ -63,25 +76,72 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
   <main>
     <section class="hero shell" id="home" aria-labelledby="name">
       <div class="hero-copy">
-        <h1 id="name">I'm Madhav <span>Wadhwana.</span></h1>
+        <h1 id="name"><span>I'm Madhav</span> <em>Wadhwana.</em></h1>
         <p id="work">I blend Ai, data &amp; design.</p>
-        <div class="hero-description">
-          <p id="info-para">I am an AI, Machine Learning, and Natural Language Processing developer with experience in both frontend and backend development. I develop data-driven, intelligent applications while designing seamless and intuitive web experiences. Equipped with strong data analysis and web skills, I serve as a liaison between design, development, and AI-driven solutions.</p>
-          <p>I value simple content structure, clean design patterns, and thoughtful interactions.</p>
-        </div>
+        <p id="info-para">I am an AI, Machine Learning, and Natural Language Processing developer with experience in both frontend and backend development.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="mailto:madhaavv01@gmail.com">Let's Talk! <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-          <a class="button button-secondary" id="resume-btn" href="src/pdf/Resume.pdf" target="_blank" rel="noopener">Resume <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+          <a class="button button-primary" href="mailto:madhaavv01@gmail.com">
+            Let's Talk!
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          <a class="button button-secondary" id="resume-btn" href="src/pdf/Resume.pdf" target="_blank" rel="noopener">
+            Resume
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </a>
         </div>
       </div>
-      <div class="portrait">
-        <img src="src/webp/madhav.webp" fetchpriority="high" width="600" height="625" alt="Madhav Wadhwana" />
+      <div class="portrait" aria-hidden="true">
+        <div class="portrait-disc"></div>
+        <div class="portrait-crop">
+          <img src="src/webp/madhav-portrait.webp" fetchpriority="high" width="1050" height="990" alt="" />
+        </div>
+        <svg class="trajectory" viewBox="0 0 600 600" fill="none">
+          <defs>
+            <path id="spark" d="M0 -23Q2 -3 19 0Q2 3 0 23Q-2 3-19 0Q-2-3 0-23" />
+          </defs>
+          <g stroke="currentColor" stroke-width="1.25">
+            <path class="arc" pathLength="1" d="M48 294 C-47 446 42 524 337 410 S651 144 528 138" />
+            <path class="arc track" pathLength="1" d="M93 193 C151 19 418 -14 514 189 S437 573 290 562" />
+          </g>
+          <g fill="currentColor">
+            <circle cx="337" cy="410" r="5" />
+            <circle cx="93" cy="193" r="4" />
+            <circle cx="290" cy="562" r="4" />
+            <use class="spark" href="#spark" transform="translate(146 102)" />
+            <use href="#spark" transform="translate(120 124) scale(.46)" />
+            <use href="#spark" transform="translate(534 417) scale(.86)" />
+          </g>
+        </svg>
+        <div class="satellite react"><img src="src/png/reactlogo.png" width="270" height="265" alt="" /></div>
+        <div class="satellite python"><img src="src/webp/python.webp" width="288" height="288" alt="" /></div>
+        <div class="satellite figma"><img src="src/webp/figmalogo.webp" width="288" height="282" alt="" /></div>
+      </div>
+      <div class="hero-foot">
+        <div class="social-links">
+          <a href="https://github.com/madhav0110" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg aria-hidden="true" viewBox="0 0 496 512"><use href="#github-icon" /></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/madhav-wadhwana/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg aria-hidden="true" viewBox="0 0 448 512"><use href="#linkedin-icon" /></svg>
+          </a>
+          <a href="https://www.instagram.com/madhav.1001/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg aria-hidden="true" viewBox="0 0 448 512"><use href="#instagram-icon" /></svg>
+          </a>
+        </div>
+        <a class="next-section" href="#about" aria-label="Scroll to About Me">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
+        </a>
       </div>
     </section>
 
     <section class="about shell ruled-section" id="about">
-      <h2 class="section-title"><span aria-hidden="true">&lt;/</span>AboutMe<span aria-hidden="true">&gt;</span></h2>
+      <div class="about-title">
+        <h2 class="section-title">About <em>Me</em></h2>
+        <img src="src/webp/madhav.webp" width="600" height="625" loading="lazy" alt="Madhav Wadhwana" />
+      </div>
       <div class="about-info">
+        <p>I develop data-driven, intelligent applications while designing seamless and intuitive web experiences. Equipped with strong data analysis and web skills, I serve as a liaison between design, development, and AI-driven solutions.</p>
+        <p>I value simple content structure, clean design patterns, and thoughtful interactions.</p>
         <p>As a Bachelor's student in computer engineering specializing in artificial intelligence, I am deeply passionate about leveraging technology to drive innovation and solve complex problems. Proficient in languages such as C/C++, Python, and SQL.</p>
         <p>I possess a solid foundation in programming and database management. Additionally, my expertise extends to tools like Docker, Git, and Jenkins, as well as platforms including Linux, Web, and AWS.</p>
         <p>Beyond technical skills, I am known for my strong leadership abilities, effective technical writing, and adept time management, along with exceptional presentation skills. With a keen interest in artificial intelligence and machine learning, I am committed to continuous learning and exploring new avenues in the ever-evolving field of technology.</p>
@@ -91,7 +151,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
     <section class="skills ruled-section" id="skills">
       <div class="shell">
         <div class="section-header">
-          <h2 class="section-title"><span aria-hidden="true">&lt;/</span>Skills<span aria-hidden="true">&gt;</span></h2>
+          <h2 class="section-title">Skills</h2>
           <h3>Tech Stack</h3>
         </div>
         <ul class="skill-list" role="list">
@@ -115,7 +175,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
     </section>
 
     <section class="projects shell ruled-section" id="projects">
-      <h2 class="section-title"><span aria-hidden="true">&lt;/</span>Projects<span aria-hidden="true">&gt;</span></h2>
+      <h2 class="section-title">Projects</h2>
       <div class="project-list">
         <article class="project">
           <div class="project-copy">
@@ -185,19 +245,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
           <div class="social-links">
               <a href="https://www.instagram.com/madhav.1001/" target="_blank" rel="noopener"
                 aria-label="My instagram"><svg aria-hidden="true" viewBox="0 0 448 512" class="SocialHandle">
-                  <path
+                  <path id="instagram-icon"
                     d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
                 </svg></a>
 
               <a href="https://www.linkedin.com/in/madhav-wadhwana/" target="_blank" rel="noopener"
                 aria-label="My LinkedIn"><svg aria-hidden="true" class="SocialHandle" viewBox="0 0 448 512">
-                  <path
+                  <path id="linkedin-icon"
                     d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" />
                 </svg></a>
 
               <a href="https://github.com/madhav0110" target="_blank" rel="noopener" aria-label="My github"><svg aria-hidden="true" viewBox="0 0 496 512"
                   class="SocialHandle">
-                  <path
+                  <path id="github-icon"
                     d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" />
                 </svg></a>
 
@@ -208,7 +268,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
                 </svg></a>
           </div>
         </div>
-        <div class="footer-avatar">
+        <div class="footer-avatar" aria-hidden="true">
+          <div class="eyes"><span></span><span></span></div>
           <img src="src/webp/footer-avatar-madhav.webp" loading="lazy" width="440" height="619" alt="" />
         </div>
       </div>
