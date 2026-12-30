@@ -108,3 +108,68 @@ new IntersectionObserver(([entry]) => {
   eyes.classList.toggle('in-view', entry.isIntersecting);
   syncEyes();
 }).observe(eyes);
+
+function setupGallery() {
+  const list = document.querySelector('.project-list');
+  const projects = [...list.querySelectorAll('.project')];
+  const selector = document.createElement('div');
+  selector.className = 'project-selector';
+  selector.setAttribute('role', 'group');
+  selector.setAttribute('aria-label', 'Choose a project');
+  const dialog = document.querySelector('.project-zoom');
+  const expand = document.querySelector('#expand-preview').content.firstElementChild;
+  let active = 0;
+
+  function select(index) {
+    if (index === active) return;
+    projects[active].hidden = true;
+    selector.children[active].setAttribute('aria-pressed', 'false');
+    projects[index].style.setProperty('--from', index > active ? '1rem' : '-1rem');
+    projects[index].hidden = false;
+    selector.children[index].setAttribute('aria-pressed', 'true');
+    active = index;
+  }
+
+  projects.forEach((project, index) => {
+    const name = project.querySelector('h3').textContent;
+    project.id = 'project-' + index;
+    project.hidden = index !== 0;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.append(project.querySelector('.project-icon'), name);
+    button.setAttribute('aria-controls', project.id);
+    button.setAttribute('aria-pressed', String(index === 0));
+    button.addEventListener('click', () => select(index));
+    selector.append(button);
+
+    const image = project.querySelector('.project-media img');
+    if (!image || !dialog.showModal) return;
+    const zoom = expand.cloneNode(true);
+    zoom.setAttribute('aria-label', 'Enlarge ' + name + ' preview');
+    image.parentElement.replaceWith(zoom);
+    zoom.prepend(image);
+    zoom.addEventListener('click', () => {
+      const large = image.cloneNode();
+      large.loading = 'eager';
+      dialog.append(large);
+      dialog.setAttribute('aria-label', name + ' preview');
+      dialog.showModal();
+    });
+  });
+
+  selector.addEventListener('keydown', event => {
+    const direction = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    const current = [...selector.children].indexOf(event.target);
+    select((current + direction + projects.length) % projects.length);
+    selector.children[active].focus();
+  });
+  dialog.addEventListener('close', () => dialog.querySelector('img')?.remove());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  list.prepend(selector);
+}
+
+setupGallery();
